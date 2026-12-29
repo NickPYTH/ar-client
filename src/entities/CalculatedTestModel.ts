@@ -2,6 +2,7 @@ import {UserModel} from "entities/UserModel";
 import {QuestionModel} from "entities/QuestionModel";
 import {TestModel} from "entities/TestModel";
 import {AnswerModel} from "entities/AnswerModel";
+import {GroupModel} from "entities/GroupModel";
 
 export type CalculatedTestModel = {
     id: number;
@@ -13,4 +14,10 @@ export type CalculatedTestModel = {
         question: QuestionModel;
         answer: AnswerModel;
     }[];
+    max_points?: number;
+    user_points?: number;
+    time?: string;
+    student_groups?: GroupModel[];
+    is_passed?: boolean;
+    percent?: number;
 }

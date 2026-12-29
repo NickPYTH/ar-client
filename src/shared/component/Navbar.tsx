@@ -18,6 +18,14 @@ const items: MenuItem[] = [
         key: 'report',
     },
     {
+        label: 'Аналитика',
+        key: 'analytics',
+    },
+    {
+        label: 'Группы',
+        key: 'groups',
+    },
+    {
         label: 'Выйти',
         key: 'logout',
         icon: <LogoutOutlined />,
@@ -84,8 +92,9 @@ export const Navbar = () => {
     }, []);
     useEffect(() => {
         setCurrentMenuItem(() => {
-            if (location.pathname === "/course_list") return 'course_list';
-            if (location.pathname === "/report") return 'report';
+            if (location.pathname.indexOf("/report") === 0) return 'report';
+            if (location.pathname.indexOf("/analytics") === 0) return 'analytics';
+            if (location.pathname.indexOf("/groups") === 0) return 'groups';
             return "course_list";
         });
     }, [location]);
@@ -116,6 +125,8 @@ export const Navbar = () => {
         console.log('click ', e);
         if (e.key == 'course_list') navigate('/course_list')
         if (e.key == 'report') navigate('/report')
+        if (e.key == 'analytics') navigate('/analytics')
+        if (e.key == 'groups') navigate('/groups')
         if (e.key == 'logout') {
             localStorage.clear();
             navigate('/login');
@@ -125,7 +136,7 @@ export const Navbar = () => {
     // -----
 
     if (window.location.pathname.indexOf('login') == -1) return (
-        <Menu onClick={onClick} selectedKeys={[currentMenuItem]} mode="horizontal" items={items} style={{marginBottom: 20}}/>
+        <Menu className="app-navbar" onClick={onClick} selectedKeys={[currentMenuItem]} mode="horizontal" items={items} theme="dark" />
     );
     return (<></>)
 }

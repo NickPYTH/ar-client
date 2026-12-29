@@ -3,34 +3,33 @@ import React from "react";
 import {Navbar} from "shared/component/Navbar";
 import {Result} from "antd";
 import {routeConfig} from "./routeConfig";
-import {CoursePage} from "pages/CoursePage";
 
 
 export const Router: React.FC = () => {
 
     return (
         <BrowserRouter>
-            <Navbar/>
-            <Routes>
-                {Object.values(routeConfig).map(({element, path}) => (
-                    <Route
-                        key={path}
-                        path={path}
-                        element={element}
-                    />
-                ))}
-                <Route
-                    path=''
-                    element={<CoursePage/>}
-                />
-                <Route
-                    path='*'
-                    element={<Result
-                        status="404"
-                        title="404"
-                        subTitle="Извините, страницы на которую вы перешли не существует."
-                    />}
-                />
-            </Routes>
+            <div className="app-shell">
+                <Navbar/>
+                <main className="app-main">
+                    <Routes>
+                        {Object.values(routeConfig).map(({element, path}) => (
+                            <Route
+                                key={path}
+                                path={path}
+                                element={element}
+                            />
+                        ))}
+                        <Route
+                            path='*'
+                            element={<Result
+                                status="404"
+                                title="404"
+                                subTitle="Извините, страницы на которую вы перешли не существует."
+                            />}
+                        />
+                    </Routes>
+                </main>
+            </div>
         </BrowserRouter>)
 };

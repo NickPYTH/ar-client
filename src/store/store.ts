@@ -4,6 +4,10 @@ import userSlice, {CurrentUserModelStateType} from "./slice/UserSlice";
 import {articleAPI} from "service/ArticleService";
 import {courseAPI} from "service/CourseService";
 import {calculatedTestsAPI} from "service/CalculatedTestsService";
+import {testAPI} from "service/TestService";
+import {groupAPI} from "service/GroupService";
+import {analyticsAPI} from "service/AnalyticsService";
+import {profileAPI} from "service/ProfileService";
 
 export type RootStateType = {
     currentUser: CurrentUserModelStateType
@@ -15,6 +19,10 @@ const rootReducer = combineReducers({
     [articleAPI.reducerPath]: articleAPI.reducer,
     [courseAPI.reducerPath]: courseAPI.reducer,
     [calculatedTestsAPI.reducerPath]: calculatedTestsAPI.reducer,
+    [testAPI.reducerPath]: testAPI.reducer,
+    [groupAPI.reducerPath]: groupAPI.reducer,
+    [analyticsAPI.reducerPath]: analyticsAPI.reducer,
+    [profileAPI.reducerPath]: profileAPI.reducer,
 })
 
 export const setupStore = () => {
@@ -26,6 +34,10 @@ export const setupStore = () => {
                 .concat(articleAPI.middleware)
                 .concat(courseAPI.middleware)
                 .concat(calculatedTestsAPI.middleware)
+                .concat(testAPI.middleware)
+                .concat(groupAPI.middleware)
+                .concat(analyticsAPI.middleware)
+                .concat(profileAPI.middleware)
     })
 }
 

@@ -1,4 +1,4 @@
-import {Button, Flex, Input, NotificationArgsProps, Space} from "antd";
+import {Button, Flex, Input, NotificationArgsProps, Space, Typography} from "antd";
 import React, {useEffect, useState} from "react";
 import {GetTokenResponseType, userAPI} from "service/UserService";
 import {useSelector} from "react-redux";
@@ -6,21 +6,17 @@ import {RootStateType} from "store/store";
 import {useNavigate} from "react-router-dom";
 
 type NotificationPlacement = NotificationArgsProps['placement'];
+const {Title} = Typography;
 
 const LoginPage = () => {
 
-    // Store
     const notificationAPI = useSelector((state: RootStateType) => state.currentUser.notificationContextApi);
-    // -----
-    
-    // States
+
     const [username, setUsername] = useState<string | null>(null);
     const [password, setPassword] = useState<string | null>(null);
     const [accessToken] = useState<string | null>(localStorage.getItem('access'));
     const navigate = useNavigate();
-    // -----
 
-    // Notifications
     const showErrorNotification = (placement: NotificationPlacement, msg: string) => {
         notificationAPI?.error({
             message: `Ошибка`,
@@ -42,9 +38,7 @@ const LoginPage = () => {
             placement,
         });
     };
-    // -----
 
-    // Web requests
     const [getTokens, {
         data: getTokensResponse,
         error: getTokensError,
@@ -52,9 +46,7 @@ const LoginPage = () => {
     const [verifyTokenRequest, {
         isSuccess: verifyTokenIsSuccess,
     }] = userAPI.useVerifyMutation();
-    // -----
-    
-    // Handlers
+
     const loginHandler = () => {
         if (!username || !password) {
             showInfoNotification('topRight', "Некоторые поля остались пустыми");
@@ -62,9 +54,7 @@ const LoginPage = () => {
         }
         getTokens({username, password});
     }
-    // -----
 
-    // Effects
     useEffect(() => {
         if (accessToken) {
             verifyTokenRequest({token: accessToken});
@@ -80,7 +70,7 @@ const LoginPage = () => {
             if ('access' in getTokensResponse) {
                 let response: GetTokenResponseType = getTokensResponse as GetTokenResponseType;
                 if (response.access && response.refresh) {
-                    showSuccessNotification('topRight', response.access ?? "");
+                    showSuccessNotification('topRight', 'Вход выполнен');
                     localStorage.setItem('access', response.access);
                     localStorage.setItem('refresh', response.refresh);
                     setTimeout(() => navigate('/course_list'), 300);
@@ -95,21 +85,23 @@ const LoginPage = () => {
                 showErrorNotification('topRight', response.detail ?? "");
             }
     }, [getTokensError]);
-    // -----
 
     return(
-        <Flex justify={'center'} align={'center'} style={{height: window.innerHeight}}>
-            <Space direction={'vertical'} align={'center'}>
-                <Flex align={"center"}>
-                    <div style={{width: 130}}>Пользователь</div>
-                    <Input style={{width: 200}} value={username ?? ""} onChange={(e) => setUsername(e.target.value)}/>
-                </Flex>
-                <Flex align={"center"}>
-                    <div style={{width: 130}}>Пароль</div>
-                    <Input.Password style={{width: 200}} value={password ?? ""} onChange={(e) => setPassword(e.target.value)}/>
-                </Flex>
-                <Button onClick={loginHandler} type={'primary'} style={{width: 130}}>Войти</Button>
-            </Space>
+        <Flex justify={'center'} align={'center'} style={{minHeight: "70vh"}}>
+            <div className="login-card">
+                <Title level={3} className="page-title" style={{marginBottom: 20}}>Вход преподавателя</Title>
+                <Space direction={'vertical'} style={{width: "100%"}} size="middle">
+                    <div>
+                        <div style={{fontWeight: 600, marginBottom: 6}}>Пользователь</div>
+                        <Input value={username ?? ""} onChange={(e) => setUsername(e.target.value)}/>
+                    </div>
+                    <div>
+                        <div style={{fontWeight: 600, marginBottom: 6}}>Пароль</div>
+                        <Input.Password value={password ?? ""} onChange={(e) => setPassword(e.target.value)}/>
+                    </div>
+                    <Button onClick={loginHandler} type={'primary'} style={{width: "100%"}}>Войти</Button>
+                </Space>
+            </div>
         </Flex>
     )
 }

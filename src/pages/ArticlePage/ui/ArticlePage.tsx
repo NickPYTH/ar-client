@@ -142,8 +142,8 @@ const ArticlePage = () => {
         <Spin size='large' style={{margin: 50}} />
     </Flex>)
     return(
-        <Flex justify={'center'} style={{width: window.innerWidth}}>
-            <Flex vertical style={{marginRight: 20}} gap={'small'}>
+        <Flex justify={'center'} gap={16} style={{width: "100%"}}>
+            <Flex vertical className="page-panel" style={{marginRight: 0, minWidth: 280}} gap={'small'}>
                 <Flex justify={'space-between'} wrap={'wrap'} gap={'small'}>
                     <Button icon={<ArrowLeftOutlined />}onClick={() => navigate(-1)}>
                         Назад
@@ -172,7 +172,7 @@ const ArticlePage = () => {
                     </Flex>
                 </Card>
             </Flex>
-            <Card ref={drop} style={{height: '90%', width: '60%', backgroundColor: isOver ? '#eee' : '#f7f7f7',}}>
+            <Card ref={drop} className={`article-dropzone${isOver ? " is-over" : ""}`}>
                 <Space direction={"vertical"} style={{width: '100%'}}>
                     <Flex align={'center'}>
                         {editModeTitle && <Input style={{width: 400}} value={title} onChange={(e) => setTitle(e.target.value)}/>}

@@ -1,5 +1,5 @@
 export type AnswerModel = {
-    id: number;
+    id?: number;
     text: string;
     isCorrect: boolean;
 }
