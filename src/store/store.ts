@@ -8,6 +8,7 @@ import {testAPI} from "service/TestService";
 import {groupAPI} from "service/GroupService";
 import {analyticsAPI} from "service/AnalyticsService";
 import {profileAPI} from "service/ProfileService";
+import {userAdminAPI} from "service/UserAdminService";
 
 export type RootStateType = {
     currentUser: CurrentUserModelStateType
@@ -23,6 +24,7 @@ const rootReducer = combineReducers({
     [groupAPI.reducerPath]: groupAPI.reducer,
     [analyticsAPI.reducerPath]: analyticsAPI.reducer,
     [profileAPI.reducerPath]: profileAPI.reducer,
+    [userAdminAPI.reducerPath]: userAdminAPI.reducer,
 })
 
 export const setupStore = () => {
@@ -38,6 +40,7 @@ export const setupStore = () => {
                 .concat(groupAPI.middleware)
                 .concat(analyticsAPI.middleware)
                 .concat(profileAPI.middleware)
+                .concat(userAdminAPI.middleware)
     })
 }
 

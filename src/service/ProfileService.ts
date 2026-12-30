@@ -18,6 +18,10 @@ export type ProfileModel = {
 export type CurrentProfileModel = {
     id: number;
     username: string;
+    first_name?: string;
+    last_name?: string;
+    is_staff?: boolean;
+    is_active?: boolean;
 };
 
 export const profileAPI = createApi({

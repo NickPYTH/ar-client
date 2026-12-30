@@ -1,5 +1,6 @@
 import {userAPI} from "service/UserService";
-import React, {useEffect, useState} from "react";
+import {profileAPI} from "service/ProfileService";
+import React, {useEffect, useMemo, useState} from "react";
 import {Menu, MenuProps, NotificationArgsProps} from "antd";
 import {useSelector} from "react-redux";
 import {RootStateType} from "store/store";
@@ -8,7 +9,7 @@ import {LogoutOutlined} from "@ant-design/icons";
 
 type MenuItem = Required<MenuProps>['items'][number];
 
-const items: MenuItem[] = [
+const teacherItems: MenuItem[] = [
     {
         label: 'Курсы',
         key: 'course_list',
@@ -26,11 +27,17 @@ const items: MenuItem[] = [
         key: 'groups',
     },
     {
+        label: 'Пользователи',
+        key: 'users',
+    },
+    {
         label: 'Выйти',
         key: 'logout',
         icon: <LogoutOutlined />,
     },
 ]
+
+const studentItems: MenuItem[] = teacherItems.filter((item) => item && 'key' in item && item.key !== 'users');
 
 type NotificationPlacement = NotificationArgsProps['placement'];
 export const Navbar = () => {
@@ -77,13 +84,17 @@ export const Navbar = () => {
         isSuccess: refreshTokenIsSuccess,
         isError: refreshTokenIsError,
     }] = userAPI.useRefreshMutation();
+    const [getMe, {data: me}] = profileAPI.useGetMeMutation();
     // -----
+
+    const items = useMemo(() => (me?.is_staff ? teacherItems : studentItems), [me]);
 
     // Effects
     useEffect(() => {
         if (window.location.pathname.indexOf('login') == -1) {
             if (accessToken && refreshToken) {
                 verifyTokenRequest({token: accessToken});
+                getMe();
             } else {
                 localStorage.clear();
                 navigate('/login');
@@ -95,6 +106,7 @@ export const Navbar = () => {
             if (location.pathname.indexOf("/report") === 0) return 'report';
             if (location.pathname.indexOf("/analytics") === 0) return 'analytics';
             if (location.pathname.indexOf("/groups") === 0) return 'groups';
+            if (location.pathname.indexOf("/users") === 0) return 'users';
             return "course_list";
         });
     }, [location]);
@@ -127,6 +139,7 @@ export const Navbar = () => {
         if (e.key == 'report') navigate('/report')
         if (e.key == 'analytics') navigate('/analytics')
         if (e.key == 'groups') navigate('/groups')
+        if (e.key == 'users') navigate('/users')
         if (e.key == 'logout') {
             localStorage.clear();
             navigate('/login');

@@ -9,6 +9,7 @@ import {ReportPage} from "pages/ReportPage";
 import TestPage from "pages/TestPage/ui/TestPage";
 import GroupsPage from "pages/GroupsPage/ui/GroupsPage";
 import AnalyticsPage from "pages/AnalyticsPage/ui/AnalyticsPage";
+import UsersPage from "pages/UsersPage/ui/UsersPage";
 
 export enum AppRoutes {
     HOME = 'HOME',
@@ -21,6 +22,7 @@ export enum AppRoutes {
     REPORT = 'REPORT',
     ANALYTICS = 'ANALYTICS',
     GROUPS = 'GROUPS',
+    USERS = 'USERS',
     USER = 'USER',
     LOGIN = 'LOGIN',
 }
@@ -36,6 +38,7 @@ export const RoutePath: Record<AppRoutes, string> = {
     [AppRoutes.REPORT]: '/report',
     [AppRoutes.ANALYTICS]: '/analytics',
     [AppRoutes.GROUPS]: '/groups',
+    [AppRoutes.USERS]: '/users',
     [AppRoutes.USER]: '/user',
     [AppRoutes.LOGIN]: '/login',
 }
@@ -88,5 +91,9 @@ export const routeConfig: Record<AppRoutes, RouteProps> = {
     [AppRoutes.GROUPS]: {
         path: RoutePath.GROUPS,
         element: <GroupsPage/>
+    },
+    [AppRoutes.USERS]: {
+        path: RoutePath.USERS,
+        element: <UsersPage/>
     },
 }
